@@ -332,7 +332,6 @@ def register_docker_tools(mcp: FastMCP) -> None:
               command
               created
               ports { ip privatePort publicPort type }
-              sizeRootFs
               labels # JSONObject
               state
               status
