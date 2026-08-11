@@ -13,7 +13,7 @@ services:
       - UNRAID_AUTO_START_SUBSCRIPTIONS=${UNRAID_AUTO_START_SUBSCRIPTIONS:-true}
       - UNRAID_MAX_RECONNECT_ATTEMPTS=${UNRAID_MAX_RECONNECT_ATTEMPTS:-10}
     ports:
-      - "6970:6970"
+      - "${BIND_IP:-0.0.0.0}:${PORT:-6970}:6970"
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf -o /dev/null -w '%{http_code}' http://localhost:6970/mcp | grep -q 406"]
