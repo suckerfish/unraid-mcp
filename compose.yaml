@@ -16,7 +16,9 @@ services:
       - "${BIND_IP:-0.0.0.0}:${PORT:-6970}:6970"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf -o /dev/null -w '%{http_code}' http://localhost:6970/mcp | grep -q 406"]
+      # MCP ping (200). A GET that returns 406 makes the stateless transport log a
+      # ClosedResourceError traceback on every check.
+      test: ["CMD-SHELL", "curl -sf -X POST http://localhost:6970/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}' | grep -q '\"result\"'"]
       interval: 30s
       timeout: 10s
       start_period: 10s

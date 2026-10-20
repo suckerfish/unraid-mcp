@@ -17,6 +17,6 @@ USER appuser
 EXPOSE 6970
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -sf -o /dev/null -w '%{http_code}' http://localhost:6970/mcp | grep -q '406' || exit 1
+    CMD curl -sf -X POST http://localhost:6970/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"ping"}' | grep -q '"result"' || exit 1
 
 CMD ["unraid-mcp-server"]
